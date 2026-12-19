@@ -6,20 +6,18 @@ the analyst still have to check before closing the alert or escalating it to L2?
 This project is a triage workflow for that question. An AI drafts a triage from a
 redacted alert snapshot, a program checks every cited piece of evidence, and the analyst
 reviews the draft against the raw records, then records the decision and the reason.
-The AI has no access to the tenant and cannot close, change or contain anything.
+The AI has no access to Wazuh or the endpoint and cannot close alerts or take action.
 
 Status: planning. Nothing is built yet. Portfolio category: Architecture.
 
-> All data comes from my own lab: a short-lived Microsoft Sentinel environment, rebuilt
-> from the rules and queries of
-> [project-Sentinel-SOC](https://github.com/hanqin-lyu/project-Sentinel-SOC). Alerts from
-> authorized lab activity are labelled as such and are not presented as real intrusions.
-> No customer data.
+> I plan to collect alerts from two local VMware Fusion VMs running Wazuh and a
+> monitored Linux endpoint. Both stay powered off between collection sessions.
+> Cases will identify authorized simulations and use no customer data.
 
 ## Workflow
 
 ```text
-Sentinel read-only export
+Read-only export of Wazuh alerts and Linux login and session records
   ↓
 Redacted JSON snapshot → AI triage draft → output check
   ├─ passes → L1 reviews the draft against the raw evidence
@@ -31,14 +29,14 @@ Analyst decision
   └─ escalate → hand over to L2 and follow up
 ```
 
-- **Intake.** Sentinel runs only long enough to collect the alerts. Export is manual in
-  the first version: no always-on service and no write-back to incidents.
+- **Intake.** Each collection session gets its own run ID. I export the records
+  manually and check the evidence before shutting down both VMs.
 - **Triage.** A local Python entry point reads a redacted snapshot and calls one fixed
   model. The model sees only the selected evidence.
 - **Review.** The analyst writes a short judgment first, then sees the AI draft, checks
   the raw records and accepts, corrects or rejects each point with a reason.
 - **Replay.** Inputs, model and prompt versions, raw outputs and check results are kept,
-  so cases can be re-checked and re-read after the cloud environment is torn down.
+  so I can re-check cases offline without starting either VM or calling the model again.
 
 ## Scenarios
 
@@ -85,5 +83,6 @@ case by case and does not claim percentages it cannot support.
 
 ## Plan
 
-The working plan (in Chinese) is in [docs/plan-v2.md](docs/plan-v2.md). The original,
-larger plan is kept for reference in [docs/plan.md](docs/plan.md).
+The working plan (in Chinese) is [docs/plan.md](docs/plan.md). It covers the reusable
+local Wazuh SOC, the two triage cases and the checklist before the build starts. The
+feasibility review is in [docs/feasibility.md](docs/feasibility.md).
