@@ -23,7 +23,7 @@ v3 已采纳本地 Wazuh 方案，现已并入 [plan.md](plan.md)。按一份外
 **开工前新增**
 - [x] v3 §2 已锁定 Wazuh 4.14.x 并写明理由。开工时把实际小版本记入搭建记录（6）。
 - [ ] 第一轮先确认 SSH 认证日志来源（`dpkg -s rsyslog`、`/var/log/auth.log` 或 journald），装好 auditd，加上带 `-k` 标签的规则，用 `auditctl -l` 留证（5）。
-- [ ] 查重文件 `~/VSCODE/github/claude-skills/docs/lab-ideas.md` 在本机不存在，需要找到或重建（1）。
+- [x] 查重文件已找到，在 `~/VSCODE/github/agents-skills/docs/lab-ideas.md`，本项目已登记（1）。2026-12-22 更正，原先写错了仓库名。
 
 | # | 关卡 | 结论 | 判断与出处 |
 |---|---|---|---|
