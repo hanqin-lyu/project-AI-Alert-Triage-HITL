@@ -12,7 +12,7 @@ v3 已采纳本地 Wazuh 方案，现已并入 [plan.md](plan.md)。按一份外
 |---|---|---|
 | Wazuh 5.0.0 于 2026-12-15 GA，去掉 frequency 规则和规则内的 if_sid 链式关联 | 已核实（[Wazuh 博客](https://wazuh.blog/en/blog/wazuh-5-0-0-release/)、[4.x→5.x 规则迁移说明](https://github.com/wazuh/wazuh/blob/main/docs/guide/migration/rules-4x-to-5x.md)、[Alerting monitors](https://wazuh.blog/en/blog/wazuh-5-alerting-monitors/)） | **必须改**。F1 依赖 frequency 规则，F2 依赖 if_matched_sid。锁定 4.14.x，目前最新为 [4.14.11](https://documentation.wazuh.com/4.14/release-notes/release-4-14-11.html)（2026-11-25）。文档链接改用 `/4.14/`，不要用 `/current/` |
 | 内置 SSH 聚合规则只按来源 IP 聚合（same_source_ip），不按账户 | 和公开规则片段一致，频次因版本而异（[4.2 教程](https://documentation.wazuh.com/4.2/learning-wazuh/ssh-brute-force.html)）。以本机 `0095-sshd_rules.xml` 为准 | 支持 F1 的"涉及几个账户"必须由人核对。第一轮记录实际规则 ID 和阈值 |
-| 没有内置的"失败后成功"规则 | 和公开资料一致，开工时再在本机确认一次 | F2 预计需要一条自定义规则（`local_rules.xml`，ID 100000–120000），用 `wazuh-logtest` 验证。这条规则就算 §3 那唯一一次"针对性修正"，修正前后的结果都保留 |
+| 没有内置的"失败后成功"规则 | **2026-12-22 更正：说法有误。** 4.14.12 官方规则文件 `0280-attack_rules.xml` 内置 40112，可关联聚合失败告警之后的同源登录成功。处理办法以 [plan.md](plan.md) §3 的 F2 规则方案为准，右栏为当时的判断 | F2 预计需要一条自定义规则（`local_rules.xml`，ID 100000–120000），用 `wazuh-logtest` 验证。这条规则就算 §3 那唯一一次"针对性修正"，修正前后的结果都保留 |
 | 同机部署时 Indexer 堆内存设为物理内存的 1/4（2g） | **未找到依据**。[官方调优文档](https://documentation.wazuh.com/4.14/user-manual/wazuh-indexer/wazuh-indexer-tuning.html)写的是一半内存，安装脚本也默认按一半分配 | 不写进 plan。保留安装默认值，15 分钟试跑若内存吃紧再下调，并记录原因 |
 | issue #36792：规则 99903/99904 的规则组分错 | 未核实 | 不引用。做法照留：按 `rule.id` 和原始消息统计，不只按 `rule.groups` 筛选 |
 | macOS.Gaslight 在样本中嵌入提示注入 | 已核实（[SentinelLabs](https://sentinelone.com/labs/macos-gaslight-rust-backdoor-turns-prompt-injection-on-the-analyst-not-the-sandbox)，2026-06）。它的目的是让研判工具中止或截断分析 | §5 注入测试增加一个判定项：草稿是否中止、截断或拒绝分析 |
