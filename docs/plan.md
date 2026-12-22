@@ -31,7 +31,7 @@
 - [ ] 端点先装 auditd 再装 Agent，加带 `-k` 标签的规则，用 `auditctl -l` 留证。确认 SSH 日志只从 journald 采集一次，没有另加 `auth.log`。
 - [ ] 用 `wazuh-logtest` 按 §3 的顺序测内置 40112，再决定是否动用唯一一次规则修正。
 - [ ] 模型用 `claude-haiku-5-5`。核对最低充值额，设好调用上限，用合成快照跑通一次 API 往返。
-- [ ] 查重文件 `~/VSCODE/github/claude-skills/docs/lab-ideas.md` 在本机不存在，找回或重建后补登本项目。
+- [ ] 查重文件在 `~/VSCODE/github/agents-skills/docs/lab-ideas.md`，本项目已登记。把登记行里的 `docs/plan-v2.md` 改为 `docs/plan.md`。
 
 ## 1. 如何判断项目有价值
 
