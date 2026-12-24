@@ -8,10 +8,11 @@ redacted alert snapshot, a program checks every cited piece of evidence, and the
 reviews the draft against the raw records, then records the decision and the reason.
 The AI has no access to Wazuh or the endpoint and cannot close alerts or take action.
 
-Status: planning. Nothing is built yet. Portfolio category: Architecture.
+Status: In development. The local Wazuh lab is set up. Alert collection and offline checks
+are in progress. Model evaluation and prompt-injection testing are pending.
 
-> I plan to collect alerts from two local VMware Fusion VMs running Wazuh and a
-> monitored Linux endpoint. Both stay powered off between collection sessions.
+> The lab is two local VMware Fusion VMs, one running Wazuh and one a monitored Linux
+> endpoint. Both stay powered off between collection sessions.
 > Cases will identify authorized simulations and use no customer data.
 
 ## Workflow
